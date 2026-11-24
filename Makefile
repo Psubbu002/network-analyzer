@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Werror -Iinclude
 TARGET = network-analyzer
 
-SOURCES = src/main.c src/packet_parser.c
+SOURCES = src/main.c src/packet_parser.c src/packet_stats.c
 
 all: $(TARGET)
 
