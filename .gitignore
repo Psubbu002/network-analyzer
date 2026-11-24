@@ -1,0 +1,11 @@
+# Compiled executable
+/network-analyzer
+
+# Object files
+*.o
+
+# Build directory
+/build/
+
+# Test executable
+/tests/test_packet_parser
