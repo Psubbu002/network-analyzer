@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "packet_parser.h"
+#include "packet_stats.h"
 
 int main(void)
 {
@@ -12,8 +13,16 @@ int main(void)
 
     printf("Network Packet Analyzer - Version 1.0\n\n");
 
-    if (parse_ethernet_frame(ethernet_frame,
-                             sizeof(ethernet_frame)) != 0) {
+    int parse_status = parse_ethernet_frame(
+        ethernet_frame,
+        sizeof(ethernet_frame)
+    );
+
+    record_packet(parse_status);
+
+    display_packet_stats();
+
+    if (parse_status != 0) {
         return 1;
     }
 
