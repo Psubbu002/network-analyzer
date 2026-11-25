@@ -32,6 +32,8 @@ int main(void)
     };
 
     unsigned char short_frame[10] = {0};
+    unsigned char frame_13_bytes[13] = {0};
+    unsigned char frame_15_bytes[15] = {0};
 
     printf("Running Ethernet Parser Tests\n\n");
 
@@ -43,6 +45,15 @@ int main(void)
 
     run_test("NULL Ethernet frame",
              NULL, 14, -1);
+
+    run_test("13-byte Ethernet frame",
+             frame_13_bytes, sizeof(frame_13_bytes), -1);
+
+    run_test("14-byte Ethernet frame",
+             valid_frame, sizeof(valid_frame), 0);
+
+    run_test("15-byte Ethernet frame",
+             frame_15_bytes, sizeof(frame_15_bytes), 0);
 
     printf("\n--- Test Summary ---\n");
     printf("Passed: %d\n", tests_passed);
